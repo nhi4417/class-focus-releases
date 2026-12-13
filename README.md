@@ -1,21 +1,45 @@
 # class-focus-releases
 
-Public download repository for [Class Focus](https://github.com/nhi4417/class-focus).
+Public download repository for **Class Focus**. Binaries only; the source
+repository is private.
 
-This repository holds **binaries only**, because the source repository is
-private and its Releases inherit that visibility.
+## Latest release
 
-## Assets per release
+**v0.0.26** — Windows 10/11 (64-bit).
 
-| File | Purpose |
+| Asset | Purpose |
 |---|---|
-| `class-focus.exe` | Single-file Windows build |
-| `sha256.txt` | `sha256  class-focus.exe` for manual verification |
+| `ClassFocus.exe` | Portable single-file build |
+| `ClassFocus-0.0.26.zip` | `Class Focus.exe` + `README.txt` |
+| `ClassFocusSetup-0.0.26.exe` | Per-user installer, no administrator rights |
+| `sha256.txt` | SHA-256 of `ClassFocus.exe` |
+
+The installer:
+
+- installs under `%LOCALAPPDATA%\Programs\Class Focus`;
+- requires Windows 10/11 x64 and refuses older Windows;
+- if the Microsoft WebView2 Runtime is missing, downloads Microsoft's official
+  bootstrapper (about 2 MB) and installs it silently — this needs internet;
+- can be run silently with `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`.
+
+The portable build needs the WebView2 Runtime to be present already.
+
+## Updates
+
+Once installed, the app fetches:
+
+```
+https://nhi4417.github.io/class-focus-rules/latest.json
+```
+
+It verifies the Ed25519 signature over the exact bytes, downloads
+`ClassFocus.exe`, verifies its SHA-256, replaces the file, and restarts.
+Updates are also available from the three-dot menu.
 
 ## Verify a download
 
 ```powershell
-Get-FileHash .\class-focus.exe -Algorithm SHA256
+Get-FileHash .\ClassFocus.exe -Algorithm SHA256
 Get-Content .\sha256.txt
 ```
 
@@ -23,9 +47,7 @@ The two hashes must match.
 
 ## Notes
 
-- Windows SmartScreen will warn on first run because the build is unsigned.
-  Tell students to use "More info" → "Run anyway", and only download from this
-  repository.
-- The app needs the WebView2 Runtime. It is preinstalled on Windows 11 and most
-  Windows 10.
-- No installer. No background service. No auto-update.
+- SmartScreen warns on first run because the build is not code-signed.
+  Use **More info → Run anyway**, and only download from this repository.
+- No recording, no media storage, and no student data is uploaded.
+- Camera and microphone are used only for Google Meet/Classroom in the app.
