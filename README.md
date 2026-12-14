@@ -5,13 +5,15 @@ repository is private.
 
 ## Latest release
 
-**v0.0.26** — Windows 10/11 (64-bit).
+Grab the newest build from the
+[releases page](https://github.com/nhi4417/class-focus-releases/releases/latest)
+— Windows 10/11 (64-bit).
 
 | Asset | Purpose |
 |---|---|
 | `ClassFocus.exe` | Portable single-file build |
-| `ClassFocus-0.0.26.zip` | `Class Focus.exe` + `README.txt` |
-| `ClassFocusSetup-0.0.26.exe` | Per-user installer, no administrator rights |
+| `ClassFocus-<version>.zip` | `Class Focus.exe` + `README.txt` |
+| `ClassFocusSetup-<version>.exe` | Per-user installer, no administrator rights |
 | `sha256.txt` | SHA-256 of `ClassFocus.exe` |
 
 The installer:
